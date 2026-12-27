@@ -1,0 +1,42 @@
+[
+  {
+    "name": "compliant_meal",
+    "claim": {"claim_id": "CLM-0101", "employee_name": "Sam Example", "category": "meals", "amount_gbp": 32.5, "expense_date": "2026-01-15", "description": "Dinner while travelling to Leeds office", "has_receipt": true, "attendees": 1},
+    "expected": {"compliant": true, "recommended_decision": "approve", "reimbursable_amount_gbp": 32.5, "requires_human_approval": false, "violated_rules": []}
+  },
+  {
+    "name": "meal_over_cap",
+    "claim": {"claim_id": "CLM-0102", "employee_name": "Sam Example", "category": "meals", "amount_gbp": 72.0, "expense_date": "2026-01-16", "description": "Solo dinner in Manchester", "has_receipt": true, "attendees": 1},
+    "expected": {"compliant": false, "recommended_decision": "partially_approve", "reimbursable_amount_gbp": 50.0, "requires_human_approval": false, "violated_rules": ["POL-3"]}
+  },
+  {
+    "name": "missing_receipt",
+    "claim": {"claim_id": "CLM-0103", "employee_name": "Sam Example", "category": "travel", "amount_gbp": 64.0, "expense_date": "2026-02-02", "description": "Taxi after 22:00 from client site", "has_receipt": false, "attendees": 1},
+    "expected": {"compliant": false, "recommended_decision": "reject", "reimbursable_amount_gbp": 0.0, "requires_human_approval": false, "violated_rules": ["POL-2"]}
+  },
+  {
+    "name": "small_no_receipt_ok",
+    "claim": {"claim_id": "CLM-0104", "employee_name": "Sam Example", "category": "travel", "amount_gbp": 18.0, "expense_date": "2026-02-03", "description": "Bus fares", "has_receipt": false, "attendees": 1},
+    "expected": {"compliant": true, "recommended_decision": "approve", "reimbursable_amount_gbp": 18.0, "requires_human_approval": false, "violated_rules": []}
+  },
+  {
+    "name": "client_entertainment_within_cap",
+    "claim": {"claim_id": "CLM-0105", "employee_name": "Sam Example", "category": "client_entertainment", "amount_gbp": 320.0, "expense_date": "2026-03-10", "description": "Dinner with four people from a prospective client", "has_receipt": true, "attendees": 4},
+    "expected": {"compliant": true, "recommended_decision": "approve", "reimbursable_amount_gbp": 320.0, "requires_human_approval": false, "violated_rules": []}
+  },
+  {
+    "name": "training_needs_human_approval",
+    "claim": {"claim_id": "CLM-0106", "employee_name": "Sam Example", "category": "training", "amount_gbp": 1200.0, "expense_date": "2026-04-01", "description": "Cloud architecture certification course", "has_receipt": true, "attendees": 1},
+    "expected": {"compliant": true, "recommended_decision": "approve", "reimbursable_amount_gbp": 1200.0, "requires_human_approval": true, "violated_rules": []}
+  },
+  {
+    "name": "equipment_escalated",
+    "claim": {"claim_id": "CLM-0107", "employee_name": "Sam Example", "category": "equipment", "amount_gbp": 450.0, "expense_date": "2026-04-12", "description": "Ergonomic monitor", "has_receipt": true, "attendees": 1},
+    "expected": {"compliant": false, "recommended_decision": "escalate", "reimbursable_amount_gbp": 450.0, "requires_human_approval": true, "violated_rules": ["POL-7"]}
+  },
+  {
+    "name": "hotel_over_cap",
+    "claim": {"claim_id": "CLM-0108", "employee_name": "Sam Example", "category": "accommodation", "amount_gbp": 240.0, "expense_date": "2026-05-20", "description": "One night hotel in London", "has_receipt": true, "attendees": 1},
+    "expected": {"compliant": false, "recommended_decision": "partially_approve", "reimbursable_amount_gbp": 180.0, "requires_human_approval": false, "violated_rules": ["POL-5"]}
+  }
+]

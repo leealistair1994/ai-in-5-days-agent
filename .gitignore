@@ -1,0 +1,28 @@
+# Secrets and local data
+.env
+.env.*
+!.env.example
+*.save
+*.key
+*-sa.json
+service-account*.json
+.data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfvars
+!terraform/terraform.tfvars.example
+.terraform.lock.hcl
+
+# ADK eval outputs
+.adk/
+eval/*.evalset_result.json
