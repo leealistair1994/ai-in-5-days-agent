@@ -1,10 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "expense-policy-concierge"
 version = "0.1.0"
 description = "Multi-agent ADK demo: checks fictional expense claims against a fictional policy, with human approval, guardrails and full observability."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0"
 dependencies = [
   "google-adk[db]>=2.17",
   "aiosqlite>=0.20",
@@ -25,6 +29,12 @@ dev = [
   "pytest-asyncio>=0.23",
   "ruff>=0.6",
 ]
+
+[tool.setuptools.packages.find]
+include = ["expense_concierge*"]
+
+[tool.setuptools.package-data]
+expense_concierge = ["data/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
