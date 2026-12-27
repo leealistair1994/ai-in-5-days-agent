@@ -16,7 +16,7 @@ variable "model_location" {
 }
 
 variable "container_image" {
-  description = "Container image for the agent, e.g. europe-west2-docker.pkg.dev/PROJECT/agents/expense-concierge:TAG."
+  description = "Container image for the agent, e.g. europe-west2-docker.pkg.dev/PROJECT/agents/expenses-porter:TAG."
   type        = string
 }
 

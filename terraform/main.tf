@@ -18,7 +18,7 @@ provider "google" {
 }
 
 locals {
-  service_name = "expense-concierge"
+  service_name = "expenses-porter"
   apis = [
     "aiplatform.googleapis.com",
     "run.googleapis.com",
@@ -48,8 +48,8 @@ resource "google_project_service" "apis" {
 
 # --- Least-privilege runtime identity ---------------------------------------
 resource "google_service_account" "agent" {
-  account_id   = "expense-concierge-sa"
-  display_name = "Expense Concierge runtime"
+  account_id   = "expenses-porter-sa"
+  display_name = "Expenses Porter runtime"
 }
 
 resource "google_project_iam_member" "agent_roles" {
@@ -88,7 +88,7 @@ resource "google_secret_manager_secret_version" "session_db_url" {
 
 # --- Persistent session store (Cloud SQL for PostgreSQL) ---------------------
 resource "google_sql_database_instance" "sessions" {
-  name             = "expense-concierge-sessions"
+  name             = "expenses-porter-sessions"
   database_version = "POSTGRES_16"
   region           = var.region
   settings {

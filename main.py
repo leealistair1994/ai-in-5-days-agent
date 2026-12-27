@@ -1,4 +1,4 @@
-"""Interactive command-line runner for the Expense Policy Concierge.
+"""Interactive command-line runner for the Expenses Porter.
 
 Uses a persistent ``DatabaseSessionService`` (SQLite locally, Cloud SQL /
 PostgreSQL in production via ``SESSION_DB_URL``) so conversations survive
@@ -24,10 +24,10 @@ from google.adk.runners import Runner  # noqa: E402
 from google.adk.sessions import DatabaseSessionService  # noqa: E402
 from google.genai import types  # noqa: E402
 
-from expense_concierge.agent import app  # noqa: E402
-from expense_concierge.config import settings  # noqa: E402
-from expense_concierge.memory import AsyncMemoryPlugin  # noqa: E402
-from expense_concierge.observability import get_logger  # noqa: E402
+from expenses_porter.agent import app  # noqa: E402
+from expenses_porter.config import settings  # noqa: E402
+from expenses_porter.memory import AsyncMemoryPlugin  # noqa: E402
+from expenses_porter.observability import get_logger  # noqa: E402
 
 CONFIRMATION_CALL = "adk_request_confirmation"
 log = get_logger("cli")
@@ -69,7 +69,7 @@ async def _run_turn(runner: Runner, user_id: str, session_id: str, message: type
         if event.is_final_response() and event.content and event.content.parts:
             text = "".join(p.text or "" for p in event.content.parts if getattr(p, "text", None))
             if text.strip():
-                print(f"\nconcierge> {text.strip()}\n")
+                print(f"\nporter> {text.strip()}\n")
     if pending:
         await _run_turn(runner, user_id, session_id, types.Content(role="user", parts=pending))
 
@@ -88,7 +88,7 @@ async def main() -> None:
     session = await session_service.get_session(
         app_name=app.name, user_id=args.user, session_id=args.session
     ) or await session_service.create_session(app_name=app.name, user_id=args.user, session_id=args.session)
-    print("Expense Policy Concierge (fictional demo). Type 'quit' to exit.\n")
+    print("Expenses Porter (fictional demo). Type 'quit' to exit.\n")
     try:
         while True:
             text = await asyncio.to_thread(input, "you> ")

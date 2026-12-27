@@ -1,4 +1,4 @@
-"""Central configuration for the Expense Policy Concierge.
+"""Central configuration for the Expenses Porter.
 
 All runtime settings come from environment variables so that the same code
 runs locally (Gemini API key + SQLite) and on Google Cloud (Vertex AI,
@@ -49,7 +49,7 @@ class ModelConfig:
 class Settings:
     """Runtime settings resolved from the environment."""
 
-    app_name: str = "expense_concierge"
+    app_name: str = "expenses_porter"
     models: ModelConfig = field(default_factory=ModelConfig)
     # Claims above this amount require explicit human approval.
     approval_threshold_gbp: float = field(

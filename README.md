@@ -1,4 +1,4 @@
-# Expense Policy Concierge
+# Expenses Porter
 
 A multi-agent assistant built with the [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) that answers expense-policy questions, reviews expense claims against policy, and releases reimbursements, with **human approval for payments over £500**.
 
@@ -10,7 +10,7 @@ Checking expense claims by hand is slow and inconsistent. Finance teams spend ho
 
 ## The solution
 
-The **Expense Policy Concierge** gives employees one conversational entry point:
+The **Expenses Porter** gives employees one conversational entry point:
 
 * **Policy Q&A:** answers grounded in the policy text with section citations (e.g. "POL-5").
 * **Claim review:** extracts a structured claim from free text, applies the policy rules deterministically, then has a critic agent check the decision before replying.
@@ -44,16 +44,16 @@ flowchart TD
 
 | Component | File |
 |---|---|
-| Agent graph, `App`, compaction, plugins | [`expense_concierge/agent.py`](expense_concierge/agent.py) |
-| Tools (docstrings, schemas, guided errors, HITL) | [`expense_concierge/tools.py`](expense_concierge/tools.py) |
-| Pydantic input/output schemas | [`expense_concierge/schemas.py`](expense_concierge/schemas.py) |
-| System instructions ("constitutions") | [`expense_concierge/prompts.py`](expense_concierge/prompts.py) |
-| Guardrails | [`expense_concierge/guardrails.py`](expense_concierge/guardrails.py) |
-| Logging, tracing, intent vs outcome | [`expense_concierge/observability.py`](expense_concierge/observability.py) |
-| PII redaction (regex / Cloud DLP) | [`expense_concierge/pii.py`](expense_concierge/pii.py) |
-| Async long-term memory | [`expense_concierge/memory.py`](expense_concierge/memory.py) |
-| Persistent policy + memory store | [`expense_concierge/knowledge_store.py`](expense_concierge/knowledge_store.py) |
-| Secret Manager integration | [`expense_concierge/secret_store.py`](expense_concierge/secret_store.py) |
+| Agent graph, `App`, compaction, plugins | [`expenses_porter/agent.py`](expenses_porter/agent.py) |
+| Tools (docstrings, schemas, guided errors, HITL) | [`expenses_porter/tools.py`](expenses_porter/tools.py) |
+| Pydantic input/output schemas | [`expenses_porter/schemas.py`](expenses_porter/schemas.py) |
+| System instructions ("constitutions") | [`expenses_porter/prompts.py`](expenses_porter/prompts.py) |
+| Guardrails | [`expenses_porter/guardrails.py`](expenses_porter/guardrails.py) |
+| Logging, tracing, intent vs outcome | [`expenses_porter/observability.py`](expenses_porter/observability.py) |
+| PII redaction (regex / Cloud DLP) | [`expenses_porter/pii.py`](expenses_porter/pii.py) |
+| Async long-term memory | [`expenses_porter/memory.py`](expenses_porter/memory.py) |
+| Persistent policy + memory store | [`expenses_porter/knowledge_store.py`](expenses_porter/knowledge_store.py) |
+| Secret Manager integration | [`expenses_porter/secret_store.py`](expenses_porter/secret_store.py) |
 | Interactive runner (persistent sessions, HITL) | [`main.py`](main.py) |
 | Terraform | [`terraform/`](terraform/) |
 | CI/CD | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
@@ -85,7 +85,7 @@ flowchart TD
 * **PII redaction:** a structlog processor and the memory pipeline scrub emails, card numbers, IBANs, sort codes, phone and NI numbers (Cloud DLP `deidentify_content` when `USE_CLOUD_DLP=true`).
 
 ### 5. Infrastructure and CI/CD
-* **Automated evaluation suites:** `tests/test_policy_engine.py` checks the policy engine against a golden dataset (`eval/golden_claims.json`); `eval/expense_concierge.test.json` + `tests/test_live_eval.py` run ADK's `AgentEvaluator` against golden conversations.
+* **Automated evaluation suites:** `tests/test_policy_engine.py` checks the policy engine against a golden dataset (`eval/golden_claims.json`); `eval/expenses_porter.test.json` + `tests/test_live_eval.py` run ADK's `AgentEvaluator` against golden conversations.
 * **Infrastructure as code:** Terraform provisions APIs, a least-privilege service account, Secret Manager secrets, Cloud SQL, Artifact Registry and Cloud Run.
 * **Secure secret management:** no keys in code; `secret_store.py` reads from Secret Manager in the cloud and from a git-ignored `.env` locally; CI runs `gitleaks`.
 
@@ -115,14 +115,14 @@ Example prompts:
 pytest -q                                   # deterministic regression suite
 python eval/build_evalset.py                # regenerate the ADK evalset
 RUN_LIVE_EVAL=true pytest -q -m live        # LLM evaluation (needs API key)
-adk eval expense_concierge eval/expense_concierge.test.json --config_file_path eval/test_config.json
+adk eval expenses_porter eval/expenses_porter.test.json --config_file_path eval/test_config.json
 ```
 
 ## Deploying to Google Cloud
 
 ```bash
 # 1. Build and push the container
-gcloud builds submit --tag europe-west2-docker.pkg.dev/$PROJECT/agents/expense-concierge:latest
+gcloud builds submit --tag europe-west2-docker.pkg.dev/$PROJECT/agents/expenses-porter:latest
 
 # 2. Provision everything with Terraform
 cd terraform && cp terraform.tfvars.example terraform.tfvars   # edit values
@@ -135,7 +135,7 @@ printf '%s' "$GEMINI_API_KEY" | gcloud secrets versions add gemini-api-key --dat
 Alternatively, deploy to **Vertex AI Agent Engine (Agent Runtime)** with the ADK CLI:
 
 ```bash
-adk deploy agent_engine --project $PROJECT --region us-central1 --display_name "Expense Concierge" expense_concierge
+adk deploy agent_engine --project $PROJECT --region us-central1 --display_name "Expenses Porter" expenses_porter
 ```
 
 or scaffold CI/CD and deployment with the [Agents CLI / Agent Starter Pack](https://github.com/GoogleCloudPlatform/agent-starter-pack).
@@ -143,7 +143,7 @@ or scaffold CI/CD and deployment with the [Agents CLI / Agent Starter Pack](http
 ## Project layout
 
 ```
-expense_concierge/   agent package (agents, tools, plugins, config)
+expenses_porter/   agent package (agents, tools, plugins, config)
   data/              fictional expense policy
 eval/                golden dataset + ADK evalset
 tests/               unit, safety, memory and live-eval tests

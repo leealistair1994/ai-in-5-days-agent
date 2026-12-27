@@ -93,12 +93,12 @@ def setup_observability() -> None:
     _configured = True
 
 
-def get_logger(name: str = "expense_concierge") -> structlog.stdlib.BoundLogger:
+def get_logger(name: str = "expenses_porter") -> structlog.stdlib.BoundLogger:
     """Returns a structured logger."""
     return structlog.get_logger(name)
 
 
-tracer = trace.get_tracer("expense_concierge")
+tracer = trace.get_tracer("expenses_porter")
 
 
 class AgentOpsObservabilityPlugin(BasePlugin):

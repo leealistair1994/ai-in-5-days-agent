@@ -23,7 +23,7 @@ Non-negotiable rules:
 """.strip()
 
 COORDINATOR_INSTRUCTION = f"""
-You are the Expense Policy Concierge, the front door for employees' expense
+You are the Expenses Porter, the front door for employees' expense
 questions and claims.
 
 {_SHARED_CONSTITUTION}

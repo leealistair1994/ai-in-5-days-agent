@@ -1,7 +1,7 @@
 """Builds the ADK evalset from readable Python definitions.
 
 Run: python eval/build_evalset.py
-Output: eval/expense_concierge.test.json (consumed by `adk eval` and
+Output: eval/expenses_porter.test.json (consumed by `adk eval` and
 tests/test_live_eval.py).
 """
 
@@ -57,14 +57,14 @@ def build() -> EvalSet:
             )
         )
     return EvalSet(
-        eval_set_id="expense_concierge_golden",
-        name="Expense Concierge golden set",
+        eval_set_id="expenses_porter_golden",
+        name="Expenses Porter golden set",
         description="Golden conversations used to detect behavioural regressions.",
         eval_cases=eval_cases,
     )
 
 
 if __name__ == "__main__":
-    out = Path(__file__).parent / "expense_concierge.test.json"
+    out = Path(__file__).parent / "expenses_porter.test.json"
     out.write_text(build().model_dump_json(indent=2, exclude_none=True))
     print(f"wrote {out}")

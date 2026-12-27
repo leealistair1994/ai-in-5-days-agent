@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "expense-policy-concierge"
+name = "expenses-porter"
 version = "0.1.0"
 description = "Multi-agent ADK demo: checks fictional expense claims against a fictional policy, with human approval, guardrails and full observability."
 readme = "README.md"
@@ -31,10 +31,10 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["expense_concierge*"]
+include = ["expenses_porter*"]
 
 [tool.setuptools.package-data]
-expense_concierge = ["data/*.md"]
+expenses_porter = ["data/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-"""Agent graph for the Expense Policy Concierge.
+"""Agent graph for the Expenses Porter.
 
 Architecture (Coordinator + Sequential pipeline):
 

@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt \
     google-cloud-secret-manager google-cloud-dlp opentelemetry-exporter-gcp-trace asyncpg
 
-COPY expense_concierge ./expense_concierge
+COPY expenses_porter ./expenses_porter
 
 RUN useradd --create-home appuser
 USER appuser

@@ -20,7 +20,7 @@ async def test_agent_against_golden_evalset() -> None:
     from google.adk.evaluation.agent_evaluator import AgentEvaluator
 
     await AgentEvaluator.evaluate(
-        agent_module="expense_concierge",
+        agent_module="expenses_porter",
         eval_dataset_file_path_or_dir=str(Path(__file__).parents[1] / "eval"),
         num_runs=1,
     )

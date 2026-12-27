@@ -7,12 +7,12 @@ from types import SimpleNamespace
 
 from google.genai import types
 
-from expense_concierge.agent import app
-from expense_concierge.guardrails import ExpenseGuardrailPlugin, detect_prompt_injection
-from expense_concierge.knowledge_store import get_store
-from expense_concierge.memory import AsyncMemoryPlugin, summarise_reviewed_claims
-from expense_concierge.pii import redact_text_regex
-from expense_concierge.tools import approve_reimbursement_tool
+from expenses_porter.agent import app
+from expenses_porter.guardrails import ExpenseGuardrailPlugin, detect_prompt_injection
+from expenses_porter.knowledge_store import get_store
+from expenses_porter.memory import AsyncMemoryPlugin, summarise_reviewed_claims
+from expenses_porter.pii import redact_text_regex
+from expenses_porter.tools import approve_reimbursement_tool
 
 from .conftest import FakeToolContext
 
